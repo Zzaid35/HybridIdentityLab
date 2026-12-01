@@ -14,3 +14,8 @@ In entra, I configured the security group used for handing out liscences to user
 
 11/28
 Enabled password hash sync, allowing the domain controller and microsoft to sync password changes on either side, Enabled password writeback to allow password resets from microsofts side that will sync using hash sync back to the domain controller. tested it with user "Alex Banana". In this instance the user doesnt know his password, does a password reset, It asks him to authenticate his account using two of various options, User selected App Authentictar code & Personal Email verification code. After that it allowed the userback in, Right after I tested to see if the new password would work when signing into a computer, the test was successful.
+
+Enabled Conditional Access Policies, Specifically require multifactor authentication for select admins & all users. 
+
+
+
