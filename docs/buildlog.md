@@ -17,5 +17,8 @@ Enabled password hash sync so users' on-prem AD passwords sync up to Entra ID, l
 
 Enabled Conditional Access Policies, specifically requiring multifactor authentication for select admins & all users. 
 
+12/03
+Created a new Administrator; called it HelpDeskAdministrator. For roles, I gave him only Helpdesk Admin. Signed in with this test user to verify his permissions. I started by resetting a regular user; I was able to successfully change his password. Then I tried it on my main Administrator account. The password reset attempt failed. I went to Entra's Admin Center, where I wasn't able to inspect the properties of Entra, and when attempting to enter the Unconditional-access tab, I wasn't allowed in. 
+
 
 
