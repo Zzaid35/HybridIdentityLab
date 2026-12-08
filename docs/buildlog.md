@@ -2,8 +2,6 @@ Created a virtual machine
 
 Created a 365 for my company, Zaidco, using a business account; created an extra admin in case I lose access to my primary account for whatever reason; created test users, James Soul & Mark Brenton; created security group LIC-M365-BusinessPremium; assigned the license to this; added myself as the administrator, added the test users as members. 
 
-Gave test user (James Soul) Help Desk Administrator access; logged in on a new browser; attempted to change the password for the other test user (Mark Brenton) as well as change my admin password; I was able to reset Mark Brenton's password but not my administrator password.
-
 11/25
 Created a virtual machine for Cloud Sync Agent; used recommended specs, 8 GB RAM, 64 GB storage; used Windows Server 2022 as the operating system; changed the DNS to point towards the Domain Controller; signed in with Lab\Administrator. Installed Cloud Sync Agent Wizard, connected the two, but ran into an error at the end when attempting to confirm the Entra Provisioning agent configuration. "Error Message: Connector registration failed: Make sure your computer can connect to the Azure Active Directory Application Proxy Service." I followed a troubleshooting guide, checked if my network was able to reach the proper services, and updated my Windows system version. Checked if my DNS was corrupted. I stumbled upon the Private network connectors page in Entra, where I was given the message that "private network is currently disabled for your tenant". I downloaded the connector service and configured it, which in turn fixed my initial problem and allowed me to do a proper sync
 
@@ -18,7 +16,7 @@ Enabled password hash sync so users' on-prem AD passwords sync up to Entra ID, l
 Enabled Conditional Access Policies, specifically requiring multifactor authentication for select admins & all users. 
 
 12/03
-Created a new Administrator; called it HelpDeskAdministrator. For roles, I gave him only Helpdesk Admin. Signed in with this test user to verify his permissions. I started by resetting a regular user; I was able to successfully change his password. Then I tried it on my main Administrator account. The password reset attempt failed. I went to Entra's Admin Center, where I wasn't able to inspect the properties of Entra, and when attempting to enter the Unconditional-access tab, I wasn't allowed in. 
+Created a new Administrator; called it HelpDeskAdministrator. For roles, I gave him only Helpdesk Admin. Signed in with this test user to verify his permissions. I started by resetting a regular user; I was able to successfully change his password. Then I tried it on my main Administrator account. The password reset attempt failed. I went to Entra's Admin Center, where I wasn't able to inspect the properties of Entra, and when attempting to enter the Conditional Access, I wasn't allowed in. 
 
 
 
