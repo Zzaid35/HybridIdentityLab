@@ -23,6 +23,7 @@ Created a new virtual machine with specs matching the first one, 8 GB Ram, 64gb 
 
 12/06 - (keep in buildlog or create a new document for compliance policy?)
 Created a new compliance policy. This will let me know if a device isnt following the compliance requirements. The first one I created was specifically for Windows 10+ Devices. Specifications:
+|---|---|---|
 | BitLocker | required | BitLocker is a way to encrypt the device, protecting the data inside to keep it safe in case it's lost or stolen |
 | Secure Boot | Required | Prevents unauthorized services from booting up with the device. Ex: Rootkits |
 | Code Integrity | Required | {need to fill in later |
