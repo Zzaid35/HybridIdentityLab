@@ -16,7 +16,28 @@ Enabled password hash sync so users' on-prem AD passwords sync up to Entra ID, l
 Enabled Conditional Access Policies, specifically requiring multifactor authentication for select admins & all users. 
 
 12/03
-Created a new Administrator; called it HelpDeskAdministrator. For roles, I gave him only Helpdesk Admin. Signed in with this test user to verify his permissions. I started by resetting a regular user; I was able to successfully change his password. Then I tried it on my main Administrator account. The password reset attempt failed. I went to Entra's Admin Center, where I wasn't able to inspect the properties of Entra, and when attempting to enter the Conditional Access, I wasn't allowed in. 
+Created a new Administrator; called it HelpDeskAdministrator. For roles, I gave him only Helpdesk Admin. Signed in with this test user to verify his permissions. I started by resetting a regular user; I was able to successfully change his password. Then I tried it on my main Administrator account. The password reset attempt failed. I went to Entra's Admin Center, where I wasn't able to inspect the properties of Entra, and when attempting to enter Conditional Access, I wasn't allowed in. 
+
+12/05
+Created a new virtual machine with specs matching the first one, 8 GB Ram, 64gb Storage, But the operating system is the latest Windows 11 Pro version. In Intune, I configured Automatic Enrollment for users that sign in to new devices, but my device still wouldn't connect to Intune; I verified that it was connected to Entra's Devices and that the status showed that "AzureAdJoined" was set to yes. For this device, I manually configured enrollment in the device settings and will figure out why it wouldn't automatically enroll. 
+
+12/06 - (keep in buildlog or create a new document for compliance policy?)
+Created a new compliance policy. This will let me know if a device isnt following the compliance requirements. The first one I created was specifically for Windows 10+ Devices. Specifications:
+| BitLocker | required | BitLocker is a way to encrypt the device, protecting the data inside to keep it safe in case it's lost or stolen |
+| Secure Boot | Required | Prevents unauthorized services from booting up with the device. Ex: Rootkits |
+| Code Integrity | Required | {need to fill in later |
+#System Security
+|Require encryption of data storage on device | Required | Keeps the information safe and encrypted, Better protection against data leaks and stolen data |
+| Firewall | Required | Controls how traffic interacts with specific ports, Disabling contact with certain ports or only allowing contact with certain ports, Outgoing and incoming|
+| TPM | Required | {need more information} |
+| AntiVirus | Required | Keeps the device more secure against threats like viruses & types of malware. |
+| Antispyware | Required | Keeps track of potential spyware threats ( need more information ) |
+| Microsoft Defender Antimalware | Required | Best Antivirus/Malware protection you can get. |
+| Microsoft Defender Antimalware security intelligence-up-to-date | Required | {Need more information}
+| Real-Time Protection | Required | {Need more information, but probably just something that actively monitors your device} |
+Includes all users and marks device noncompliance immediately 
+
+
 
 
 
