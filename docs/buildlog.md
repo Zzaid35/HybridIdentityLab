@@ -37,6 +37,7 @@ Created a new compliance policy. This will let me know if a device isnt followin
 | Microsoft Defender Antimalware | Required | Best Antivirus/Malware protection you can get. |
 | Microsoft Defender Antimalware security intelligence-up-to-date | Required | {Need more information}
 | Real-Time Protection | Required | {Need more information, but probably just something that actively monitors your device} |
+
 Includes all users and marks device noncompliance immediately 
 
 
