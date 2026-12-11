@@ -48,16 +48,12 @@ flowchart LR
 
 | Document | What's in it |
 |---|---|
-| [Environment](docs/01-environment.md) | VMs, domains, network, and the OU structure that syncs to the cloud |
 | [Cloud Sync](docs/02-cloud-sync.md) | Custom domain, UPN migration, agent install, sync scope, password hash sync |
-| [Group-based licensing](docs/03-group-licensing.md) | Dynamic group rule and license assignment |
 | [MFA & SSPR](docs/04-mfa-sspr-writeback.md) | Authentication methods, self-service password reset, writeback test |
 | [Conditional Access](docs/05-conditional-access.md) | All five policies, report-only rollout, What If testing |
 | [Least privilege](docs/06-least-privilege-rbac.md) | Helpdesk Administrator role and what it can and can't do |
 | [Intune & compliance](docs/07-intune-compliance.md) | Device enrollment, compliance settings, and the reasoning behind each |
-| [Troubleshooting](docs/troubleshooting.md) | Problems hit during the build and how they were fixed |
 | [Scripts](scripts) | UPN suffix migration and the updated onboarding script |
-| Policy exports | *Coming soon:* Conditional Access policies exported as JSON with Microsoft Graph PowerShell |
 | Tickets | *Coming soon:* common Microsoft 365 admin tickets (shared mailbox, distribution list, MFA reset, missing license) |
 
 ---
