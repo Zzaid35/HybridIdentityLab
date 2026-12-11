@@ -37,10 +37,16 @@ Require Multifactor Authentication for all devices. The methods for multifactor 
 |---|---|---|---|---|---|
 | Block Out-of-Country sign in |All Users & Admins | All Resources | Locations : All Locations excluding United States | Block Access | On |
 
+Blocks access from out of country, reducing space for unauthorized entry. 
+
 ## Windows 10/11 devices Conditional access policy.
 | Policy | Users | Resources | Conditions | Grant | State |
 |---|---|---|---|---|---|
-| Windows 10/11 Conditional Access | All Users & Admins | All Resources | Devices : Windows & Windows Phone. | Grant Access: Requires device to be marked as compliant | 
+| Windows 10/11 Conditional Access | All Users & Admins | All Resources | Devices : Windows & Windows Phone. | Grant Access: Requires device to be marked as compliant | ON |
+
+Required windows 10 & 11 devices to be marked as compliant using a Compliant policy set up earlier, can be viewed [here], Devices marked as non compliant will be revoked access.
+
+
 
 
 
