@@ -5,6 +5,7 @@ Incidents handled in ServiceNow against the ZaidCo hybrid environment (lab.local
 | Ticket | Issue | Root Cause | Fix |
 |---|---|---|---|
 | [INC0010003](#inc0010003--user-blocked-from-outlook-device-noncompliant) | User blocked from Outlook by Conditional Access | Device noncompliant: outdated Defender signatures; silent BitLocker blocked by mounted install media (Event 853) | Remote Defender update, Intune disk encryption policy, removed media |
+| [INC0010004](#inc0010004--forgotten-password-sspr-not-registered) | User forgot password and couldn't reset it himself | User never registered for self-service password reset (SSPR) | Verified identity, admin password reset with forced change at next sign-in |
 
 ---
 
@@ -89,5 +90,47 @@ Ejected the ISO, restarted the VM and synced. BitLocker enabled silently, and th
 
 - **Compliance policies check; configuration policies enforce.** Requiring encryption without a policy that enables it guarantees noncompliance.
 - **Event logs give the real cause.** Intune's `Remediation failed` code was generic; the BitLocker-API log gave the exact cause.
+
+---
+
+## INC0010004 – Forgotten Password: SSPR Not Registered
+
+| Field | Value |
+|---|---|
+| **Caller** | Liam Nechan (`lnechan@zaidco.org`) |
+| **Channel / Priority** | Self-service / 3 – Moderate (raised from 4 – Low) |
+| **Opened / Resolved** | 2026-12-19 04:44 / 2026-12-19 04:52 |
+| **Resolution** | Resolved – Solution Provided |
+| **Full ticket** | [INC0010004.pdf](ss/Ticket2.pdf) |
+
+**Summary:** User forgot his password and couldn't reset it through self-service password reset because he had never registered for it. Verified his identity by phone, reset his password in Entra with a required change at next sign-in, and gave him the temporary password over the phone. He signed in and set a new password.
+
+### Reported Issue
+
+> "I forgot my password and it wont let me reset it."
+
+The user attached a screenshot of the SSPR page: *"You can't reset your own password because you haven't registered for password reset."*
+
+![SSPR error](ss/Liamerror.png)
+
+### Investigation
+
+SSPR was enabled in the tenant, but the user had never registered any authentication methods, so self-service reset wasn't available to him. An admin reset was needed. Priority was raised to 3 – Moderate because the user was fully locked out.
+
+### Resolution
+
+1. **Identity verification.** Called the user back at the phone number on file in his HR record and verified his identity with his employee ID and manager's name.
+2. **Password reset.** Reset his password in the Entra admin center with "require password change at next sign-in" enabled.
+3. **Delivery.** Gave him the temporary password over the phone rather than in writing.
+
+### Verification
+
+- User signed in and set a new password
+- Confirmed sign-in to his device and Outlook
+
+### Takeaways
+
+- **SSPR only works if users register.** Enabling it isn't enough; users need to register their methods before they get locked out.
+- **Verify before you reset.** A password reset request is a common social engineering target, so identity is confirmed through a callback to the number on file before any change.
 
 ---
