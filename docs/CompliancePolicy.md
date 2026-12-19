@@ -1,6 +1,3 @@
-12/06 - (keep in buildlog or create a new document for compliance policy?)
-Created a new compliance policy. This will let me know if a device isnt following the compliance requirements. The first one I created was specifically for Windows 10+ Devices. The compliance policy itself will just let the Administrator know of noncompliance but wont actually disable anything on its own, For automatic disabling of devices you need to pair this with a Conditional Access Policy. Specifications:
-
 ## Device Health
 
 | Settings | Values | Why |
