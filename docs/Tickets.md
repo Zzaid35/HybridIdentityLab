@@ -111,7 +111,7 @@ Ejected the ISO, restarted the VM and synced. BitLocker enabled silently, and th
 
 The user attached a screenshot of the SSPR page: *"You can't reset your own password because you haven't registered for password reset."*
 
-![SSPR error](ss/Liamerror.png)
+![SSPR error](ss/LiamError.png)
 
 ### Investigation
 
@@ -122,6 +122,10 @@ SSPR was enabled in the tenant, but the user had never registered any authentica
 1. **Identity verification.** Called the user back at the phone number on file in his HR record and verified his identity with his employee ID and manager's name.
 2. **Password reset.** Reset his password in the Entra admin center with "require password change at next sign-in" enabled.
 3. **Delivery.** Gave him the temporary password over the phone rather than in writing.
+
+![Passwordreset](LiamPasswordReset.png)
+![PasswordReset2](LiamPasswordReset2.png)
+
 
 ### Verification
 
