@@ -6,6 +6,7 @@ Incidents handled in ServiceNow against the ZaidCo hybrid environment (lab.local
 |---|---|---|---|
 | [INC0010003](#inc0010003--user-blocked-from-outlook-device-noncompliant) | User blocked from Outlook by Conditional Access | Device noncompliant: outdated Defender signatures; silent BitLocker blocked by mounted install media (Event 853) | Remote Defender update, Intune disk encryption policy, removed media |
 | [INC0010004](#inc0010004--forgotten-password-sspr-not-registered) | User forgot password and couldn't reset it himself | User never registered for self-service password reset (SSPR) | Verified identity, admin password reset with forced change at next sign-in |
+| [INC0010005](#inc0010005--new-phone-cant-approve-mfa) | User can't approve MFA prompts after getting a new phone | Microsoft Authenticator was registered to the old, wiped phone | Verified identity, required MFA re-registration, user registered the new phone |
 
 ---
 
@@ -111,7 +112,7 @@ Ejected the ISO, restarted the VM and synced. BitLocker enabled silently, and th
 
 The user attached a screenshot of the SSPR page: *"You can't reset your own password because you haven't registered for password reset."*
 
-![SSPR error](ss/LiamError.png)
+![SSPR error](ss/Liamerror.png)
 
 ### Investigation
 
@@ -123,10 +124,6 @@ SSPR was enabled in the tenant, but the user had never registered any authentica
 2. **Password reset.** Reset his password in the Entra admin center with "require password change at next sign-in" enabled.
 3. **Delivery.** Gave him the temporary password over the phone rather than in writing.
 
-![Passwordreset](ss/LiamPasswordReset.png)
-![PasswordReset2](ss/LiamPasswordReset2.png)
-
-
 ### Verification
 
 - User signed in and set a new password
@@ -136,5 +133,47 @@ SSPR was enabled in the tenant, but the user had never registered any authentica
 
 - **SSPR only works if users register.** Enabling it isn't enough; users need to register their methods before they get locked out.
 - **Verify before you reset.** A password reset request is a common social engineering target, so identity is confirmed through a callback to the number on file before any change.
+
+---
+
+## INC0010005 – New Phone: Can't Approve MFA
+
+| Field | Value |
+|---|---|
+| **Caller** | Alex Banana (`abanana@zaidco.org`) |
+| **Channel / Priority** | Self-service / 4 – Low |
+| **Opened / Resolved** | 2026-12-19 05:21 / 2026-12-19 05:24 |
+| **Resolution** | Resolved – Workaround Applied |
+| **Full ticket** | [INC0010005.pdf](ss/Ticket3.pdf) |
+
+**Summary:** User got a new phone and couldn't approve MFA prompts because Microsoft Authenticator was still registered to the old, wiped device. Verified identity by callback, required MFA re-registration in Entra to clear the old registration, and the user registered Authenticator on the new phone.
+
+### Reported Issue
+
+> "I got a new phone and I can't approve sign-ins anymore. My old phone is wiped."
+
+### Investigation
+
+**Entra → Users → Alex Banana → Authentication methods** showed Microsoft Authenticator registered to the old device (iPhone 13 Pro Max), set as the default sign-in method. With that phone wiped, the user had no way to approve MFA prompts.
+
+![Authentication methods before](ss/AlexMobile.png)
+
+### Resolution
+
+1. **Identity verification.** Called the user back at the phone number on file and verified identity with employee ID and manager's name. MFA resets are a common social engineering target, so verification comes before any change.
+2. **Required MFA re-registration.** Used **Require re-register multifactor authentication**, which deletes the user's phone numbers, Microsoft Authenticator apps and software OATH tokens, and prompts for registration at the next sign-in.
+
+![Require re-register MFA](ss/RequireReregister.png)
+
+### Verification
+
+- User was prompted to register MFA at sign-in
+- User registered Microsoft Authenticator on the new phone
+- User confirmed sign-in is working
+
+### Takeaways
+
+- **Re-register clears all phone-based methods at once.** It removes Authenticator apps, phone numbers and software OATH tokens together, so the user starts clean instead of keeping stale methods tied to a lost device.
+- **Verify identity before touching MFA.** Resetting MFA for an attacker hands them the account, so callback verification is required before any change.
 
 ---
