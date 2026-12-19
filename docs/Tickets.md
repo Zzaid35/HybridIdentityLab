@@ -71,11 +71,11 @@ Error code `-2144272336`, converted to hex:
 
 `0x80310030` means bootable media is present. The Windows install ISO was still mounted in the VM's virtual DVD drive.
 
-![Event 853](./screenshots/INC0010003/04-event-853.png)
+![Event 853](ss/Dwight853.png)
 
 Ejected the ISO, restarted the VM and synced. BitLocker enabled silently, and the recovery key was backed up to Entra ID.
 
-![BitLocker on](./screenshots/INC0010003/05-bitlocker-on.png)
+![BitLocker on](ss/Dwightbitlockeron.png)
 
 ### Verification
 
@@ -83,7 +83,7 @@ Ejected the ISO, restarted the VM and synced. BitLocker enabled silently, and th
 - All compliance settings → **Compliant**
 - User confirmed Outlook access restored
 
-![Compliance after](./screenshots/INC0010003/06-compliance-after.png)
+![Compliance after](ss/DwightPostCompliance)
 
 ### Takeaways
 
