@@ -83,7 +83,7 @@ Ejected the ISO, restarted the VM and synced. BitLocker enabled silently, and th
 - All compliance settings → **Compliant**
 - User confirmed Outlook access restored
 
-![Compliance after](ss/DwightPostCompliance)
+![Compliance after](ss/DwightPostCompliance.png)
 
 ### Takeaways
 
