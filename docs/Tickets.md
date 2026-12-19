@@ -27,13 +27,9 @@ Incidents handled in ServiceNow against the ZaidCo hybrid environment (lab.local
 
 The sign-in was blocked by the Conditional Access policy **Windows 10/11 Conditional Access**, which requires a device marked as compliant for all cloud resources.
 
-![User error](./screenshots/INC0010003/01-user-error.png)
+![User error](ss/Dwighterror.png)
 
 ### Investigation
-
-**Company Portal (user's view)** listed two problems: *Encrypt your device* and *Update Windows Defender Antimalware signatures*, followed by "Automatic remediation failed."
-
-![Company Portal](./screenshots/INC0010003/02-company-portal.png)
 
 **Intune → Device → Device compliance** showed:
 
@@ -43,7 +39,7 @@ The sign-in was blocked by the Conditional Access policy **Windows 10/11 Conditi
 | Encryption of data storage on device | Error – `2016281112` (Remediation failed) |
 | All other settings | Compliant |
 
-![Compliance before](./screenshots/INC0010003/03-compliance-before.png)
+![Compliance before](ss/DwightPreCompliance.png)
 
 **Key finding:** the device overview showed **"No device configuration policies."** A compliance policy only *checks* whether a device is encrypted; it can't turn encryption on. Nothing in the tenant was enabling BitLocker, so the encryption check could never pass.
 
