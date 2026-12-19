@@ -4,7 +4,7 @@ Incidents handled in ServiceNow against the ZaidCo hybrid environment (lab.local
 
 | Ticket | Issue | Root Cause | Fix |
 |---|---|---|---|
-| [INC0010003](#ss/Ticket1.pdf) | User blocked from Outlook by Conditional Access | Device noncompliant: outdated Defender signatures; silent BitLocker blocked by mounted install media (Event 853) | Remote Defender update, Intune disk encryption policy, removed media |
+| [INC0010003](#docs/ss/Ticket1.pdf) | User blocked from Outlook by Conditional Access | Device noncompliant: outdated Defender signatures; silent BitLocker blocked by mounted install media (Event 853) | Remote Defender update, Intune disk encryption policy, removed media |
 
 ---
 
