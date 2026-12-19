@@ -48,13 +48,10 @@ flowchart LR
 
 | Document | What's in it |
 |---|---|
-| [Cloud Sync](docs/02-cloud-sync.md) | Custom domain, UPN migration, agent install, sync scope, password hash sync |
-| [MFA & SSPR](docs/04-mfa-sspr-writeback.md) | Authentication methods, self-service password reset, writeback test |
-| [Conditional Access](docs/05-conditional-access.md) | All five policies, report-only rollout, What If testing |
-| [Least privilege](docs/06-least-privilege-rbac.md) | Helpdesk Administrator role and what it can and can't do |
-| [Intune & compliance](docs/07-intune-compliance.md) | Device enrollment, compliance settings, and the reasoning behind each |
-| [Scripts](scripts) | UPN suffix migration and the updated onboarding script |
-| Tickets | *Coming soon:* common Microsoft 365 admin tickets (shared mailbox, distribution list, MFA reset, missing license) |
+| [Cloud Sync](docs/buildlog.md) | Custom domain, UPN migration, agent install, sync scope, password hash sync |
+| [Conditional Access](docs/ConditionalAccess.md) | All five policies, report-only rollout, What If testing |
+| [Intune & compliance](docs/CompliancePolicy.md) | Device enrollment, compliance settings, and the reasoning behind each |
+| [Tickets](docs/Tickets.md) | common Microsoft 365 admin tickets (shared mailbox, distribution list, MFA reset, missing license) |
 
 ---
 
