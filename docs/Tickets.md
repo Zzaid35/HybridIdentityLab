@@ -123,8 +123,8 @@ SSPR was enabled in the tenant, but the user had never registered any authentica
 2. **Password reset.** Reset his password in the Entra admin center with "require password change at next sign-in" enabled.
 3. **Delivery.** Gave him the temporary password over the phone rather than in writing.
 
-![Passwordreset](LiamPasswordReset.png)
-![PasswordReset2](LiamPasswordReset2.png)
+![Passwordreset](ss/LiamPasswordReset.png)
+![PasswordReset2](ss/LiamPasswordReset2.png)
 
 
 ### Verification
