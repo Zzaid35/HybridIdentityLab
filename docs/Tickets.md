@@ -4,7 +4,7 @@ Incidents handled in ServiceNow against the ZaidCo hybrid environment (lab.local
 
 | Ticket | Issue | Root Cause | Fix |
 |---|---|---|---|
-| [INC0010003](#docs/ss/Ticket1.pdf) | User blocked from Outlook by Conditional Access | Device noncompliant: outdated Defender signatures; silent BitLocker blocked by mounted install media (Event 853) | Remote Defender update, Intune disk encryption policy, removed media |
+| [INC0010003](#inc0010003--user-blocked-from-outlook-device-noncompliant) | User blocked from Outlook by Conditional Access | Device noncompliant: outdated Defender signatures; silent BitLocker blocked by mounted install media (Event 853) | Remote Defender update, Intune disk encryption policy, removed media |
 
 ---
 
@@ -17,7 +17,7 @@ Incidents handled in ServiceNow against the ZaidCo hybrid environment (lab.local
 | **Channel / Priority** | Self-service / 4 – Low |
 | **Opened / Resolved** | 2026-12-19 00:32 / 2026-12-19 01:43 |
 | **Resolution** | Resolved – Permanent Fix Applied |
-| **Full ticket** | [INC0010003.pdf](./pdfs/INC0010003.pdf) |
+| **Full ticket** | [INC0010003.pdf](ss/Ticket1.pdf) |
 
 **Summary:** User was blocked from Outlook by Conditional Access because his device was marked noncompliant in Intune. Two causes: Defender security intelligence was out of date, and the compliance policy required disk encryption while no policy existed to enable it. After a BitLocker policy was deployed, silent encryption still failed: install media was still mounted in the VM's virtual DVD drive (Event 853). Defender was updated remotely, an Intune disk encryption policy was deployed, the media was removed, and the device became compliant.
 
