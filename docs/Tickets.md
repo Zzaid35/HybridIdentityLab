@@ -7,6 +7,7 @@ Incidents handled in ServiceNow against the ZaidCo hybrid environment (lab.local
 | [INC0010003](#inc0010003--user-blocked-from-outlook-device-noncompliant) | User blocked from Outlook by Conditional Access | Device noncompliant: outdated Defender signatures; silent BitLocker blocked by mounted install media (Event 853) | Remote Defender update, Intune disk encryption policy, removed media |
 | [INC0010004](#inc0010004--forgotten-password-sspr-not-registered) | User forgot password and couldn't reset it himself | User never registered for self-service password reset (SSPR) | Verified identity, admin password reset with forced change at next sign-in |
 | [INC0010005](#inc0010005--new-phone-cant-approve-mfa) | User can't approve MFA prompts after getting a new phone | Microsoft Authenticator was registered to the old, wiped phone | Verified identity, required MFA re-registration, user registered the new phone |
+| [INC0010006](#inc0010006--new-user-cant-access-outlook-no-license) | New user can't access Outlook or other M365 services | No Microsoft 365 license assigned during onboarding | Identified the cause from OWA error details, assigned Microsoft 365 Business Premium |
 
 ---
 
@@ -175,5 +176,59 @@ SSPR was enabled in the tenant, but the user had never registered any authentica
 
 - **Re-register clears all phone-based methods at once.** It removes Authenticator apps, phone numbers and software OATH tokens together, so the user starts clean instead of keeping stale methods tied to a lost device.
 - **Verify identity before touching MFA.** Resetting MFA for an attacker hands them the account, so callback verification is required before any change.
+
+---
+
+## INC0010006 – New User Can't Access Outlook: No License
+
+| Field | Value |
+|---|---|
+| **Caller** | Tyler Blake (`tblake@zaidco.org`) |
+| **Device** | ZAIDCO – Windows 11 VM (Hyper-V), Microsoft Entra joined, Intune managed |
+| **Channel / Priority** | Self-service / 4 – Low |
+| **Opened / Resolved** | 2026-12-19 19:57 / 2026-12-19 20:08 |
+| **Resolution** | Resolved |
+| **Full ticket** | [INC0010006.pdf](ss/Ticket4.pdf) |
+
+**Summary:** New user couldn't access Outlook or other Microsoft 365 services. The user's screenshot only showed a generic "Something went wrong" page, but the error details identified the cause: no mailbox and no license. The user's account had no Microsoft 365 license assigned during onboarding. Assigned Microsoft 365 Business Premium, which provisioned the mailbox and restored access.
+
+### Reported Issue
+
+> "I cant access microsoft outlook or any other service for some reason."
+
+The user attached a screenshot of Outlook on the web showing **"Something went wrong."**
+
+![User error](ss/TylerBlakeError.png)
+
+### Investigation
+
+The user wouldn't know what to make of the error page, but expanding the details showed the actual cause in the `err:` line:
+
+```
+err: Microsoft.Exchange.Clients.Owa2.Server.Core.OwaUserHasNoMailboxAndNoLicenseAssignedException
+```
+
+The user has no Exchange mailbox because no license is assigned. **Microsoft 365 admin center → Users → Tyler Blake → Licenses and apps** confirmed it: **Licenses (0)**, **Apps (0)**.
+
+![No license assigned](ss/TylerLicense.png)
+
+**Root cause:** the license was never assigned when the account was created during onboarding.
+
+### Resolution
+
+Assigned **Microsoft 365 Business Premium** to the user in the Microsoft 365 admin center. The license applied, enabling 60 apps and services, including Exchange Online, which provisioned the user's mailbox.
+
+![License assigned](ss/TylerLicenseAdded.png)
+
+### Verification
+
+- Licenses and apps → **Licenses (1)**, Microsoft 365 Business Premium assigned
+- User signed in to Outlook and confirmed access
+
+### Takeaways
+
+- **Error details give the real cause.** "Something went wrong" says nothing; the `err:` line named the exact problem, the same way the BitLocker event log did in INC0010003.
+- **No license means no mailbox.** Exchange only creates a mailbox once a license with Exchange Online is assigned, so an unlicensed user can sign in but has nothing to open.
+- **Licensing belongs in onboarding.** The tenant uses group-based licensing. Adding the license group to the onboarding script or checklist means new hires are licensed on day one, and moving this user into the group keeps their licensing consistent with everyone else.
 
 ---
