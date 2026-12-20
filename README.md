@@ -48,7 +48,7 @@ flowchart LR
 
 | Document | What's in it |
 |---|---|
-| [Cloud Sync](docs/buildlog.md) | Custom domain, UPN migration, agent install, sync scope, password hash sync |
+| [Buildlog](docs/buildlog.md) | Custom domain, UPN migration, agent install, sync scope, password hash sync |
 | [Conditional Access](docs/ConditionalAccess.md) | All five policies, report-only rollout, What If testing |
 | [Intune & compliance](docs/CompliancePolicy.md) | Device enrollment, compliance settings, and the reasoning behind each |
 | [Tickets](docs/Tickets.md) | common Microsoft 365 admin tickets (shared mailbox, distribution list, MFA reset, missing license) |
