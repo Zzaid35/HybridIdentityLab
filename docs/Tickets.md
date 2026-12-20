@@ -113,7 +113,7 @@ Ejected the ISO, restarted the VM and synced. BitLocker enabled silently, and th
 
 The user attached a screenshot of the SSPR page: *"You can't reset your own password because you haven't registered for password reset."*
 
-![SSPR error](ss/Liamerror.png)
+![SSPR error](ss/LiamError.png)
 
 ### Investigation
 
